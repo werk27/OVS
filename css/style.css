@@ -1,0 +1,212 @@
+/* =========================
+   DARK MODE – PEOPLE LOVED
+   ========================= */
+
+:root {
+    --primary-color: #7c7cff;
+    --primary-light: #9f9fff;
+    --primary-dark: #4a4ad1;
+
+    --accent-color: #00e5c0;
+    --accent-gold: #ffd166;
+
+    --bg-color: #0f172a;
+    --bg-soft: #111827;
+    --card-bg: #1e293b;
+
+    --text-color: #e5e7eb;
+    --text-muted: #9ca3af;
+    --text-light: #ffffff;
+
+    --success-color: #22c55e;
+    --danger-color: #ef4444;
+
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --shadow-strong: 0 20px 50px rgba(0, 0, 0, 0.7);
+
+    --radius: 14px;
+    --transition: all 0.35s ease;
+    --font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: var(--font-family);
+    background: radial-gradient(circle at top, #1e293b, #0f172a 60%);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Layout */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #6366f1, #7c7cff);
+    padding: 1.2rem 0;
+    box-shadow: var(--shadow-soft);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: white;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+header nav a {
+    color: white;
+    font-weight: 500;
+    position: relative;
+}
+
+header nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--accent-gold);
+    left: 0;
+    bottom: -6px;
+    transition: var(--transition);
+}
+
+header nav a:hover::after {
+    width: 100%;
+}
+
+/* Main */
+main {
+    flex: 1;
+    padding: 3rem 0;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, #020617, #0f172a);
+    text-align: center;
+    padding: 1.2rem;
+    color: var(--text-muted);
+}
+
+/* Buttons */
+.btn {
+    padding: 0.8rem 1.8rem;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    background: linear-gradient(135deg, #6366f1, #7c7cff);
+    color: white;
+    transition: var(--transition);
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.02);
+}
+
+.btn-accent {
+    background: linear-gradient(135deg, #00e5c0, #2dd4bf);
+    color: #022c22;
+}
+
+/* Cards */
+.card {
+    background: linear-gradient(145deg, #1e293b, #020617);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-strong);
+}
+
+/* Forms */
+label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 0.85rem;
+    border-radius: var(--radius);
+    background: #020617;
+    border: 1px solid #334155;
+    color: var(--text-color);
+    transition: var(--transition);
+}
+
+input::placeholder {
+    color: var(--text-muted);
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 4px rgba(124, 124, 255, 0.25);
+}
+
+/* Grid */
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+/* Candidate */
+.candidate-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border: 4px solid transparent;
+    background:
+      linear-gradient(#020617, #020617) padding-box,
+      linear-gradient(135deg, var(--primary-light), var(--accent-color)) border-box;
+}
+
+/* Utilities */
+.text-center { text-align: center; }
+.mt-2 { margin-top: 2rem; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}

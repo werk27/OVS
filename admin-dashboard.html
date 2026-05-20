@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Voting System - Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">OVS Admin</div>
+            <nav>
+                <ul>
+                    <li><a href="admin-dashboard.html" class="active">Manage</a></li>
+                    <li><a href="results.html">Results</a></li>
+                    <li><a href="#" onclick="app.logout()">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="mt-2">Manage Candidates</h2>
+
+        <!-- Add Candidate Form -->
+        <div class="card">
+            <h3>Add New Candidate</h3>
+            <form id="addCandidateForm">
+                <div class="grid-cards" style="gap: 1rem; grid-template-columns: 1fr 1fr 1fr auto;">
+                    <div class="form-group">
+                        <input type="text" id="cName" placeholder="Candidate Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="cParty" placeholder="Party Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="cPhoto" placeholder="Photo URL (e.g. https://...)" required>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-accent">Add</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Candidate List -->
+        <h3 class="mt-2">Candidate List</h3>
+        <table
+            style="width: 100%; border-collapse: collapse; background: #fff; margin-top: 1rem; box-shadow: var(--shadow); border-radius: var(--radius);">
+            <thead>
+                <tr style="background: var(--primary-light); color: #fff; text-align: left;">
+                    <th style="padding: 1rem;">ID</th>
+                    <th style="padding: 1rem;">Photo</th>
+                    <th style="padding: 1rem;">Name</th>
+                    <th style="padding: 1rem;">Party</th>
+                    <th style="padding: 1rem;">Votes</th>
+                    <th style="padding: 1rem;">Action</th>
+                </tr>
+            </thead>
+            <tbody id="candidateTableBody">
+                <!-- Data here -->
+            </tbody>
+        </table>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script>
+        const user = app.checkAuth('admin');
+
+        if (user) {
+            async function loadTable() {
+                const candidates = await app.getCandidates();
+                const tbody = document.getElementById('candidateTableBody');
+                tbody.innerHTML = '';
+
+                candidates.forEach(c => {
+                    const tr = document.createElement('tr');
+                    tr.style.borderBottom = '1px solid #eee';
+                    tr.innerHTML = `
+                        <td style="padding: 1rem;">${c.id}</td>
+                        <td style="padding: 1rem;"><img src="${c.photo_url}" alt="img" style="width: 40px; height: 40px; border-radius: 50%;"></td>
+                        <td style="padding: 1rem;">${c.name}</td>
+                        <td style="padding: 1rem;">${c.party}</td>
+                        <td style="padding: 1rem;">${c.votes}</td>
+                        <td style="padding: 1rem;">
+                            <button onclick="deleteCandidate(${c.id})" class="btn" style="background: var(--danger-color); padding: 0.5rem 1rem;">Delete</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            document.getElementById('addCandidateForm').addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const name = document.getElementById('cName').value;
+                const party = document.getElementById('cParty').value;
+                const photo = document.getElementById('cPhoto').value;
+
+                await app.addCandidate({ name, party, photoUrl: photo });
+                loadTable();
+                e.target.reset();
+            });
+
+            window.deleteCandidate = async function (id) {
+                if (confirm('Delete this candidate?')) {
+                    await app.deleteCandidate(id);
+                    loadTable();
+                }
+            };
+
+            loadTable();
+        }
+    </script>
+</body>
+
+</html>

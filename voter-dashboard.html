@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Voting System - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">OVS</div>
+            <nav>
+                <ul>
+                    <li><span id="userNameDisplay" style="color: #fff; margin-right: 15px;"></span></li>
+                    <li><a href="#" onclick="app.logout()">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="mt-2">Vote for your Candidate</h2>
+        <div id="voteStatus" class="alert"></div>
+
+        <div id="candidatesList" class="grid-cards mt-2">
+            <!-- Candidates will be loaded here -->
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Check Auth
+        const user = app.checkAuth('voter');
+
+        if (user) {
+            document.getElementById('userNameDisplay').textContent = `Welcome, ${user.name}`;
+
+            async function loadCandidates() {
+                const candidates = await app.getCandidates(); // Get from Backend
+                const container = document.getElementById('candidatesList');
+                container.innerHTML = '';
+
+                // Note: In a real advanced app, we'd check "hasVoted" from backend status endpoint.
+                // For now, we rely on the API error message if they try to vote again,
+                // or we could add a specific checkVoteStatus API.
+
+                // Let's rely on the button action response for simplicity 
+                // or check our local cached user state (which might be stale but ok for UI hint)
+
+                candidates.forEach(candidate => {
+                    const div = document.createElement('div');
+                    div.className = 'card candidate-card';
+                    div.innerHTML = `
+                        <img src="${candidate.photo_url}" alt="${candidate.name}" class="candidate-img">
+                        <h3>${candidate.name}</h3>
+                        <p><strong>Party:</strong> ${candidate.party}</p>
+                        <button class="btn mt-1" 
+                            onclick="castVote(${candidate.id})">
+                            Vote Now
+                        </button>
+                    `;
+                    container.appendChild(div);
+                });
+            }
+
+            window.castVote = async function (candidateId) {
+                if (confirm('Are you sure you want to vote for this candidate? This action cannot be undone.')) {
+                    const result = await app.castVote(candidateId); // Async Call
+
+                    const status = document.getElementById('voteStatus');
+                    if (result.success) {
+                        status.textContent = result.message;
+                        status.className = "alert alert-success";
+                        status.style.display = "block";
+                        // Optionally disable buttons
+                    } else {
+                        status.textContent = result.message;
+                        status.className = "alert alert-error";
+                        status.style.display = "block";
+                    }
+                }
+            };
+
+            loadCandidates();
+        }
+    </script>
+</body>
+
+</html>
